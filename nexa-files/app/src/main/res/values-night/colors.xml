@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nx_bg">#000000</color>
+    <color name="nx_fg">#FFFFFF</color>
+    <color name="nx_fg2">#9E9E9E</color>
+    <color name="nx_surface">#191919</color>
+    <color name="nx_surface_hi">#232323</color>
+</resources>

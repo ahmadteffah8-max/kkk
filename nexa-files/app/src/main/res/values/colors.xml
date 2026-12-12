@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nx_black">#000000</color>
+    <color name="nx_card">#191919</color>
+    <color name="nx_card_hi">#232323</color>
+    <color name="nx_blue">#304FFE</color>
+    <color name="nx_blue_soft">#5C7CFF</color>
+    <color name="nx_cloud">#0A6CFF</color>
+    <color name="nx_green">#2FBF4F</color>
+    <color name="nx_red">#FF5252</color>
+    <color name="nx_text">#FFFFFF</color>
+    <color name="nx_text2">#9E9E9E</color>
+    <color name="nx_divider">#26FFFFFF</color>
+    <color name="nx_white">#FFFFFF</color>
+    <color name="nx_ic_bg">#FFFFFF</color>
+    <color name="nx_bg">#FFFFFF</color>
+    <color name="nx_fg">#111111</color>
+    <color name="nx_fg2">#6B6B6B</color>
+    <color name="nx_surface">#F1F1F4</color>
+    <color name="nx_surface_hi">#E6E6EC</color>
+</resources>

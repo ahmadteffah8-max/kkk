@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared storage only. The private vault directory (filesDir) is NEVER exposed. -->
+<paths>
+    <external-path name="ext" path="." />
+    <root-path name="storage" path="storage/" />
+    <cache-path name="share" path="share/" />
+</paths>
