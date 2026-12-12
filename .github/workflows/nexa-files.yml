@@ -22,10 +22,23 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
-      - name: Unit tests (vault crypto + archives)
-        run: ./gradlew --no-daemon testDebugUnitTest
       - name: Build debug APK
-        run: ./gradlew --no-daemon assembleDebug
+        run: ./gradlew --no-daemon assembleDebug --stacktrace 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+      - name: Unit tests (vault crypto + archives)
+        run: ./gradlew --no-daemon testDebugUnitTest 2>&1 | tee test.log; exit ${PIPESTATUS[0]}
+      - name: Summarize errors as annotations
+        if: failure()
+        run: |
+          for f in build.log test.log; do
+            [ -f "$f" ] || continue
+            grep -E "^e: |error:|Execution failed|AAPT|FAILED|AssertionError|Exception|What went wrong" "$f" | grep -v "^\s*at " | sed 's#/home/runner/work/kkk/kkk/nexa-files/##' | cut -c1-330 | head -n 60 > errs.txt || true
+            split -l 12 errs.txt errpart_
+            for p in errpart_*; do
+              msg=$(sed ':a;N;$!ba;s/%/%25/g;s/\r/%0D/g;s/\n/%0A/g' "$p")
+              echo "::error title=$f::$msg"
+            done
+            rm -f errpart_*
+          done
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
