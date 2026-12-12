@@ -184,13 +184,14 @@ object ArchiveManager {
         if (out.exists()) out.delete()
         val files = ArrayList<Pair<File, String>>()
         val emptyDirs = ArrayList<String>()
+        val emptyDirFiles = HashMap<String, File>()
         for (s in sources) {
             if (s.isDirectory) {
                 val base = s.parentFile ?: s
                 s.walkTopDown().forEach { f ->
                     val rel = f.relativeTo(base).path.replace(File.separatorChar, '/')
                     if (f.isFile) files.add(f to rel)
-                    else if (f.isDirectory && (f.listFiles()?.isEmpty() == true)) emptyDirs.add("$rel/")
+                    else if (f.isDirectory && (f.listFiles()?.isEmpty() == true)) { emptyDirs.add("$rel/"); emptyDirFiles["$rel/"] = f }
                 }
             } else files.add(s to s.name)
         }
@@ -212,6 +213,13 @@ object ArchiveManager {
                 zf.addFile(f, p)
                 done += f.length()
                 progress(done, total)
+            }
+            for (d in emptyDirs) {
+                if (cancelled()) throw ArchiveException(ArchiveException.Kind.CANCELLED)
+                val rel = d.trimEnd('/')
+                val p = ZipParameters()
+                p.rootFolderNameInZip = if (rel.contains('/')) rel.substringBeforeLast('/') else ""
+                zf.addFolder(File(emptyDirFiles[d]!!.path), p)
             }
             zf.close()
             if (!tmp.renameTo(out)) throw IOException("rename failed")
